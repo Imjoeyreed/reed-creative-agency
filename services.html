@@ -254,7 +254,7 @@
         .menu-links a {
             display: block;
             font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(48px, 8vw, 96px);
+            font-size: clamp(40px, min(8vw, 11vh), 96px);
             font-weight: 700;
             color: var(--white);
             text-decoration: none;
@@ -274,6 +274,7 @@
         .menu-links li:nth-child(3) a { transition-delay: 0.35s; }
         .menu-links li:nth-child(4) a { transition-delay: 0.45s; }
         .menu-links li:nth-child(5) a { transition-delay: 0.55s; }
+        .menu-links li:nth-child(6) a { transition-delay: 0.65s; }
 
         .menu-links a:hover {
             color: var(--gold);
@@ -1174,6 +1175,7 @@
     <div class="menu-overlay" id="menuOverlay">
         <ul class="menu-links">
             <li><a href="services.html" class="menu-link" data-en="Services" data-zh="服务">Services</a></li>
+            <li><a href="index.html#events" class="menu-link" data-en="Events" data-zh="活动">Events</a></li>
             <li><a href="about.html" class="menu-link" data-en="About" data-zh="关于我们">About</a></li>
             <li><a href="index.html#china" class="menu-link" data-en="China Market" data-zh="中国市场">China Market</a></li>
             <li><a href="index.html#our-clients" class="menu-link" data-en="Our Clients" data-zh="我们的客户">Our Clients</a></li>
@@ -1198,8 +1200,8 @@
         .svc-photo { position:relative; overflow:hidden; background:#111; }
         .svc-photo-fill { width:100%; height:100%; min-height:360px; background:#181818; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; transition:transform 0.8s cubic-bezier(0.77,0,0.175,1); }
         .svc-row:hover .svc-photo-fill { transform:scale(1.04); }
-        #service-07 .svc-photo-fill { position:absolute; inset:0; min-height:0; }
-        @media (max-width:768px) { #service-07 .svc-photo { min-height:260px; } }
+        .svc-portrait .svc-photo-fill { position:absolute; inset:0; min-height:0; }
+        @media (max-width:768px) { .svc-portrait .svc-photo { min-height:260px; } }
         .svc-photo-fill svg { width:28px; height:28px; stroke:#2a2a2a; fill:none; stroke-width:1; }
         .svc-photo-fill span { font-size:9px; letter-spacing:0.22em; text-transform:uppercase; color:#2a2a2a; }
         .svc-photo::after { content:''; position:absolute; inset:0; background:linear-gradient(105deg,rgba(8,8,8,0.15) 0%,rgba(8,8,8,0) 100%); pointer-events:none; }
@@ -1260,10 +1262,25 @@
       </div>
 
       <!-- 03 -->
-      <div class="svc-row reveal" id="service-03">
+      <div class="svc-row svc-portrait reveal" id="service-03">
+        <div class="svc-photo">
+          <div class="svc-photo-fill"><img src="pictures/reed-creative-events.jpg" alt="Reed Creative Events: Premier X stage at Pier 17" style="width:100%;height:100%;object-fit:cover;object-position:50% 58%;"></div>
+          <div class="svc-num-tag">03</div>
+        </div>
+        <div class="svc-body">
+          <div class="svc-vline"></div>
+          <div class="svc-cat"><span data-lang="en">Live Events</span><span data-lang="zh" style="display:none">现场活动</span></div>
+          <div class="svc-heading"><span data-lang="en">Reed Creative<br><em>Events</em></span><span data-lang="zh" style="display:none">Reed Creative<br><em>Events</em></span></div>
+          <p class="svc-p"><span data-lang="en">Headliners, handled. We book and contract the artists (singers, rappers, DJs) and can run everything around them: production, marketing, sponsorships and ticket sales. Bring us in for one piece or hand us the whole night.</span><span data-lang="zh" style="display:none">压轴艺人，一手搞定。我们负责歌手、说唱歌手和 DJ 的邀约与签约，也能承接周边全部环节：制作、营销、赞助招商与票务销售。可以只交给我们其中一环，也可以把整场活动全权交给我们。</span></p>
+          <a href="contact.html" class="svc-cta-link"><span data-lang="en">Book a Headliner</span><span data-lang="zh" style="display:none">预约艺人</span></a>
+        </div>
+      </div>
+
+      <!-- 04 -->
+      <div class="svc-row flip reveal" id="service-04">
         <div class="svc-photo">
           <div class="svc-photo-fill"><img src="pictures/china market.JPG" alt="China Market" style="width:100%;height:100%;object-fit:cover;"></div>
-          <div class="svc-num-tag">03</div>
+          <div class="svc-num-tag">04</div>
         </div>
         <div class="svc-body">
           <div class="svc-vline"></div>
@@ -1274,11 +1291,11 @@
         </div>
       </div>
 
-      <!-- 04 -->
-      <div class="svc-row flip reveal" id="service-04">
+      <!-- 05 -->
+      <div class="svc-row reveal" id="service-05">
         <div class="svc-photo">
           <div class="svc-photo-fill"><img src="pictures/brand acitivations.JPG" alt="Brand Activations" style="width:100%;height:100%;object-fit:cover;"></div>
-          <div class="svc-num-tag">04</div>
+          <div class="svc-num-tag">05</div>
         </div>
         <div class="svc-body">
           <div class="svc-vline"></div>
@@ -1289,11 +1306,11 @@
         </div>
       </div>
 
-      <!-- 05 -->
-      <div class="svc-row reveal" id="service-05">
+      <!-- 06 -->
+      <div class="svc-row flip reveal" id="service-06">
         <div class="svc-photo">
           <div class="svc-photo-fill"><img src="pictures/ai product content.PNG" alt="AI Product Content" style="width:100%;height:100%;object-fit:cover;"></div>
-          <div class="svc-num-tag">05</div>
+          <div class="svc-num-tag">06</div>
         </div>
         <div class="svc-body">
           <div class="svc-vline"></div>
@@ -1304,11 +1321,11 @@
         </div>
       </div>
 
-      <!-- 06 -->
-      <div class="svc-row flip reveal" id="service-06">
+      <!-- 07 -->
+      <div class="svc-row reveal" id="service-07">
         <div class="svc-photo">
           <div class="svc-photo-fill"><img src="pictures/web design seo.PNG" alt="Web Design &amp; SEO" style="width:100%;height:100%;object-fit:cover;"></div>
-          <div class="svc-num-tag">06</div>
+          <div class="svc-num-tag">07</div>
         </div>
         <div class="svc-body">
           <div class="svc-vline"></div>
@@ -1316,21 +1333,6 @@
           <div class="svc-heading"><span data-lang="en">Web Design<br><em>&amp; SEO</em></span><span data-lang="zh" style="display:none">网站设计<br><em>与SEO</em></span></div>
           <p class="svc-p"><span data-lang="en">Conversion-built websites and the search visibility to fill them. We design, build, and rank — so the traffic your campaigns drive actually lands somewhere that sells. Delivered with <a href="https://www.reedhaus.studio" target="_blank" rel="noopener"><strong>Reedhaus</strong></a>, our in-house design partner.</span><span data-lang="zh" style="display:none">以转化为导向的网站，加上让流量涌入的搜索可见度。我们设计、构建并优化排名——让您营销活动带来的流量真正落地成交。由我们的内部设计合作伙伴 <a href="https://www.reedhaus.studio" target="_blank" rel="noopener"><strong>Reedhaus</strong></a> 共同交付。</span></p>
           <a href="https://www.reedhaus.studio" target="_blank" rel="noopener" class="svc-cta-link"><span data-lang="en">Build My Site</span><span data-lang="zh" style="display:none">打造我的网站</span></a>
-        </div>
-      </div>
-
-      <!-- 07 -->
-      <div class="svc-row reveal" id="service-07">
-        <div class="svc-photo">
-          <div class="svc-photo-fill"><img src="pictures/reed-creative-events.jpg" alt="Reed Creative Events: Premier X stage at Pier 17" style="width:100%;height:100%;object-fit:cover;object-position:50% 58%;"></div>
-          <div class="svc-num-tag">07</div>
-        </div>
-        <div class="svc-body">
-          <div class="svc-vline"></div>
-          <div class="svc-cat"><span data-lang="en">Live Events</span><span data-lang="zh" style="display:none">现场活动</span></div>
-          <div class="svc-heading"><span data-lang="en">Reed Creative<br><em>Events</em></span><span data-lang="zh" style="display:none">Reed Creative<br><em>Events</em></span></div>
-          <p class="svc-p"><span data-lang="en">Headliners, handled. We book and contract the artists (singers, rappers, DJs), then back the night with production, marketing and sales. One team from first offer to last song.</span><span data-lang="zh" style="display:none">压轴艺人，一手搞定。我们负责歌手、说唱歌手和 DJ 的邀约与签约，并提供制作、营销与销售支持。从第一份报价到最后一首歌，一个团队全程负责。</span></p>
-          <a href="contact.html" class="svc-cta-link"><span data-lang="en">Book a Headliner</span><span data-lang="zh" style="display:none">预约艺人</span></a>
         </div>
       </div>
 
