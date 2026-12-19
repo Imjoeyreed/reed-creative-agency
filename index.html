@@ -862,6 +862,37 @@
             color: var(--black);
         }
 
+
+        /* ── Events & Press ── */
+        .events { background: var(--black); color: var(--white); padding: 120px 60px; }
+        .events-inner { max-width: 1200px; margin: 0 auto; }
+        .events-head { margin-bottom: 64px; }
+        .events-head h2 { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(40px, 5vw, 72px); font-weight: 700; text-transform: uppercase; line-height: 1; }
+        .events-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .event-card { background: #141414; border: 1px solid var(--line); display: flex; flex-direction: column; }
+        .event-photo { aspect-ratio: 4 / 3; overflow: hidden; background: linear-gradient(135deg, #1c1c1c, #0a0a0a); position: relative; }
+        .event-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
+        .event-card:hover .event-photo img { transform: scale(1.04); }
+        .event-photo-ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', sans-serif; font-size: 44px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: rgba(201,168,76,0.35); }
+        .event-body { padding: 36px; display: flex; flex-direction: column; gap: 16px; flex: 1; }
+        .event-meta { font-size: 11px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); }
+        .event-title { font-family: 'Barlow Condensed', sans-serif; font-size: 34px; font-weight: 700; text-transform: uppercase; line-height: 1.05; }
+        .event-headliner { font-size: 14px; color: rgba(255,255,255,0.6); letter-spacing: 1px; }
+        .event-desc { font-size: 15px; line-height: 1.7; color: rgba(255,255,255,0.8); }
+        .event-stats { display: flex; gap: 32px; flex-wrap: wrap; padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+        .event-stat-num { font-family: 'Barlow Condensed', sans-serif; font-size: 32px; font-weight: 700; color: var(--gold); line-height: 1; }
+        .event-stat-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.55); margin-top: 6px; }
+        .event-press { margin-top: auto; padding-top: 8px; }
+        .event-press-label { font-size: 10px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 12px; }
+        .event-press-links { display: flex; flex-wrap: wrap; gap: 10px; }
+        .event-press-links a { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; color: var(--white); text-decoration: none; border: 1px solid rgba(201,168,76,0.45); padding: 8px 14px; transition: background 0.25s, color 0.25s; }
+        .event-press-links a:hover { background: var(--gold); color: var(--black); }
+        @media (max-width: 900px) {
+            .events { padding: 80px 24px; }
+            .events-grid { grid-template-columns: 1fr; }
+            .event-body { padding: 28px 24px; }
+        }
+
         /* ── Contact ── */
         .contact {
             padding: 120px 60px;
@@ -1305,6 +1336,49 @@
                     <div class="client-photo"><div class="client-photo-inner">INSERT BRAND</div></div>
                     <div class="client-photo"><div class="client-photo-inner">INSERT BRAND</div></div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events & Press -->
+    <section class="events" id="events">
+        <div class="events-inner">
+            <div class="events-head slide-in">
+                <div class="section-subtitle" data-en="Events &amp; Press" data-zh="活动与媒体报道">Events &amp; Press</div>
+                <h2 data-en="Shows We Built" data-zh="我们打造的现场">Shows We Built</h2>
+            </div>
+            <div class="events-grid">
+                <article class="event-card slide-in">
+                    <div class="event-photo"><div class="event-photo-ph">Swae Lee</div></div>
+                    <div class="event-body">
+                        <div class="event-meta" data-en="Oct 30, 2026 &middot; The Rooftop at Pier 17, NYC" data-zh="2026年10月30日 &middot; 纽约 Pier 17 屋顶">Oct 30, 2026 &middot; The Rooftop at Pier 17, NYC</div>
+                        <h3 class="event-title">Premier X Presents After Dark</h3>
+                        <div class="event-headliner" data-en="Headliner: Swae Lee" data-zh="压轴：Swae Lee">Headliner: Swae Lee</div>
+                        <p class="event-desc" data-en="Halloween-weekend rooftop show for CSTS Group&#39;s Premier X brand. Swae Lee headlined after sets from Armani White, Lil Xan, Nate Wyatt, DJ Soda and Chucky Rooztah. Reed Creative Agency Events booked and contracted the full lineup." data-zh="为 CSTS 集团旗下 Premier X 品牌打造的万圣节周末屋顶演出。Armani White、Lil Xan、Nate Wyatt、DJ Soda 和 Chucky Rooztah 依次登台后，由 Swae Lee 压轴。Reed Creative Agency Events 负责全部艺人的邀约与签约。">Halloween-weekend rooftop show for CSTS Group&#39;s Premier X brand. Swae Lee headlined after sets from Armani White, Lil Xan, Nate Wyatt, DJ Soda and Chucky Rooztah. Reed Creative Agency Events booked and contracted the full lineup.</p>
+                        <div class="event-press">
+                            <div class="event-press-label" data-en="As Seen In" data-zh="媒体报道">As Seen In</div>
+                            <div class="event-press-links"><a href="https://www.prnewswire.com/news-releases/swae-lee-headlines-premier-x-presents-after-dark-at-pier-17-as-reed-creative-agency-delivers-a-cross-border-show-for-new-york-302936562.html" target="_blank" rel="noopener">PR Newswire ↗</a><a href="https://rapindustry.com/swae-lee-headlines-premier-x-presents-after-dark" target="_blank" rel="noopener">Rap Industry ↗</a><a href="https://www.manilatimes.net/2026/11/11/tmt-newswire/pr-newswire/swae-lee-headlines-premier-x-presents-after-dark-at-pier-17-as-reed-creative-agency-delivers-a-cross-border-show-for-new-york/2467679" target="_blank" rel="noopener">The Manila Times ↗</a><a href="https://www.prnasia.com/story/555901-1.shtml" target="_blank" rel="noopener">PR Newswire Asia (中文) ↗</a></div>
+                        </div>
+                    </div>
+                </article>
+                <article class="event-card slide-in">
+                    <div class="event-photo"><img src="pictures/Celebrity Rich the Kid.JPG" alt="Rich the Kid at World Cup Party: Premier X CSTS" loading="lazy"></div>
+                    <div class="event-body">
+                        <div class="event-meta" data-en="Jul 19, 2026 &middot; Long Island City, NY" data-zh="2026年7月19日 &middot; 纽约长岛市">Jul 19, 2026 &middot; Long Island City, NY</div>
+                        <h3 class="event-title">World Cup Party: Premier X CSTS</h3>
+                        <div class="event-headliner" data-en="Headliner: Rich the Kid" data-zh="压轴：Rich the Kid">Headliner: Rich the Kid</div>
+                        <p class="event-desc" data-en="Private VIP World Cup Final after-party for CSTS&#39;s hospitality clients, booked and produced in 48 hours. Rich the Kid headlined, with DJ sets from DJ SFX and DJ Tone." data-zh="为 CSTS 酒店业客户举办的世界杯决赛私人 VIP 派对，48 小时内完成邀约与制作。Rich the Kid 压轴，DJ SFX 与 DJ Tone 带来 DJ 演出。">Private VIP World Cup Final after-party for CSTS&#39;s hospitality clients, booked and produced in 48 hours. Rich the Kid headlined, with DJ sets from DJ SFX and DJ Tone.</p>
+                        <div class="event-stats">
+                            <div><div class="event-stat-num">100–150</div><div class="event-stat-label" data-en="VIP Guests" data-zh="VIP 嘉宾">VIP Guests</div></div>
+                            <div><div class="event-stat-num">432.7K</div><div class="event-stat-label" data-en="KOL Views &middot; 15 Posts" data-zh="KOL 播放 &middot; 15 条内容">KOL Views &middot; 15 Posts</div></div>
+                            <div><div class="event-stat-num">20.57M</div><div class="event-stat-label" data-en="Combined KOL Reach" data-zh="KOL 总覆盖">Combined KOL Reach</div></div>
+                        </div>
+                        <div class="event-press">
+                            <div class="event-press-label" data-en="As Seen In" data-zh="媒体报道">As Seen In</div>
+                            <div class="event-press-links"><a href="https://finance.yahoo.com/media-advertising/articles/csts-debuts-premierx-globally-high-110000671.html" target="_blank" rel="noopener">Yahoo Finance ↗</a><a href="https://www.manilatimes.net/2026/07/21/tmt-newswire/pr-newswire/csts-debuts-premierx-globally-with-high-impact-fifa-world-cup-final-celebrations-in-new-york-and-hong-kong/2388359" target="_blank" rel="noopener">The Manila Times ↗</a></div>
+                        </div>
+                    </div>
+                </article>
             </div>
         </div>
     </section>
