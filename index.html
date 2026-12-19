@@ -874,6 +874,10 @@
         .event-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
         .event-card:hover .event-photo img { transform: scale(1.04); }
         .event-photo-ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', sans-serif; font-size: 44px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: rgba(201,168,76,0.35); }
+        .event-thumbs { display: flex; gap: 8px; padding: 8px 8px 0; }
+        .event-thumb { flex: 1; aspect-ratio: 1; padding: 0; border: 1px solid transparent; background: none; cursor: pointer; overflow: hidden; opacity: 0.5; transition: opacity 0.25s, border-color 0.25s; }
+        .event-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .event-thumb:hover, .event-thumb.active { opacity: 1; border-color: var(--gold); }
         .event-body { padding: 36px; display: flex; flex-direction: column; gap: 16px; flex: 1; }
         .event-meta { font-size: 11px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); }
         .event-title { font-family: 'Barlow Condensed', sans-serif; font-size: 34px; font-weight: 700; text-transform: uppercase; line-height: 1.05; }
@@ -1349,7 +1353,12 @@
             </div>
             <div class="events-grid">
                 <article class="event-card slide-in">
-                    <div class="event-photo"><div class="event-photo-ph">Swae Lee</div></div>
+                    <div class="event-photo"><img class="event-main" src="pictures/event-swae-lee-stage.jpg" alt="Swae Lee performing at Premier X Presents After Dark, Pier 17" style="object-position:50% 62%" loading="lazy"></div>
+                    <div class="event-thumbs">
+                        <button class="event-thumb active" data-src="pictures/event-swae-lee-stage.jpg" data-pos="50% 62%" data-alt="Swae Lee performing at Premier X Presents After Dark, Pier 17"><img src="pictures/event-swae-lee-stage.jpg" alt="" loading="lazy"></button>
+                        <button class="event-thumb" data-src="pictures/event-swae-lee-live.jpg" data-pos="50% 45%" data-alt="Swae Lee live on stage at Pier 17"><img src="pictures/event-swae-lee-live.jpg" alt="" loading="lazy"></button>
+                        <button class="event-thumb" data-src="pictures/event-swae-lee-backstage.jpg" data-pos="50% 40%" data-alt="Backstage with Swae Lee at Premier X Presents After Dark"><img src="pictures/event-swae-lee-backstage.jpg" alt="" loading="lazy"></button>
+                    </div>
                     <div class="event-body">
                         <div class="event-meta" data-en="Oct 30, 2026 &middot; The Rooftop at Pier 17, NYC" data-zh="2026年10月30日 &middot; 纽约 Pier 17 屋顶">Oct 30, 2026 &middot; The Rooftop at Pier 17, NYC</div>
                         <h3 class="event-title">Premier X Presents After Dark</h3>
@@ -1584,6 +1593,16 @@
             });
         }
 
+
+        // Event photo thumbnails
+        document.querySelectorAll('.event-card').forEach(card => {
+            const main = card.querySelector('.event-main');
+            card.querySelectorAll('.event-thumb').forEach(t => t.addEventListener('click', () => {
+                card.querySelectorAll('.event-thumb').forEach(x => x.classList.remove('active'));
+                t.classList.add('active');
+                main.src = t.dataset.src; main.alt = t.dataset.alt; main.style.objectPosition = t.dataset.pos;
+            }));
+        });
         langEN.addEventListener('click', () => switchLang('en'));
         langZH.addEventListener('click', () => switchLang('zh'));
 
